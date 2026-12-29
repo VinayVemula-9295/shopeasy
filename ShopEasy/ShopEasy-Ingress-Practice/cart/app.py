@@ -1,18 +1,23 @@
+
 from flask import Flask, jsonify
 
 app = Flask(__name__)
 
 @app.get("/")
+@app.get("/cart")
 def cart():
     return """
     <!doctype html>
     <html>
-      <head><title>ShopEasy Cart</title></head>
+      <head>
+        <title>ShopEasy Cart</title>
+      </head>
       <body>
         <h1>Your ShopEasy Cart</h1>
         <p>Your cart is currently empty.</p>
         <p>Visit the products page to start shopping.</p>
-        <a href="/">Home</a> | <a href="/products">Products</a>
+        <a href="/">Home</a> |
+        <a href="/products">Products</a>
         <p><small>Served by the cart microservice.</small></p>
       </body>
     </html>
