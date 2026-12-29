@@ -1,3 +1,4 @@
+
 from flask import Flask, jsonify
 
 app = Flask(__name__)
@@ -9,18 +10,24 @@ PRODUCTS = [
 ]
 
 @app.get("/")
+@app.get("/products")
 def products():
     items = "".join(
-        f"<li>{p['name']} — ₹{p['price_inr']:,}</li>" for p in PRODUCTS
+        f"<li>{p['name']} — ₹{p['price_inr']:,}</li>"
+        for p in PRODUCTS
     )
+
     return f"""
     <!doctype html>
     <html>
-      <head><title>ShopEasy Products</title></head>
+      <head>
+        <title>ShopEasy Products</title>
+      </head>
       <body>
         <h1>ShopEasy Product Catalogue</h1>
         <ul>{items}</ul>
-        <a href="/">Home</a> | <a href="/cart">Cart</a>
+        <a href="/">Home</a> |
+        <a href="/cart">Cart</a>
         <p><small>Served by the products microservice.</small></p>
       </body>
     </html>
